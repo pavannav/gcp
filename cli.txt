@@ -1,0 +1,296 @@
+### Creating gke standard cluster CLI
+gcloud beta container \
+    --project \
+"n-abcdef" clusters create "cluster-1" \
+    --region \
+"us-central1" \
+    --no-enable-basic-auth \
+    --cluster-version \
+"1.33.5-gke.1162000" \
+    --release-channel \
+"regular" \
+    --machine-type \
+"e2-medium" \
+    --image-type \
+"COS_CONTAINERD" \
+    --disk-type \
+"pd-balanced" \
+    --disk-size \
+"100" \
+    --metadata \
+disable-legacy-endpoints=true \
+    --num-nodes \
+"2" \
+    --logging=SYSTEM,WORKLOAD \
+    --monitoring=SYSTEM,STORAGE,POD,DEPLOYMENT,STATEFULSET,DAEMONSET,HPA,JOBSET,CADVISOR,KUBELET,DCGM \
+    --enable-ip-alias \
+    --network \
+"projects/n-abcdef/global/networks/n-vpc" \
+    --subnetwork \
+"projects/n-abcdef/regions/us-central1/subnetworks/subnet-be" \
+    --no-enable-intra-node-visibility \
+    --default-max-pods-per-node \
+"110" \
+    --enable-ip-access \
+    --security-posture=standard \
+    --workload-vulnerability-scanning=disabled \
+    --no-enable-google-cloud-access \
+    --addons \
+HorizontalPodAutoscaling,HttpLoadBalancing,GcePersistentDiskCsiDriver \
+    --enable-autoupgrade \
+    --enable-autorepair \
+    --max-surge-upgrade \
+1 \
+    --max-unavailable-upgrade \
+0 \
+    --binauthz-evaluation-mode=DISABLED \
+    --enable-managed-prometheus \
+    --enable-shielded-nodes \
+    --shielded-integrity-monitoring \
+    --no-shielded-secure-boot \
+    --node-locations \
+"us-central1-a"
+######################################################################################################
+
+## Creating gke standard cluster API
+POST https://container.googleapis.com/v1beta1/projects/n-abcdef/locations/us-central1/clusters
+{
+  "cluster": {
+    "releaseChannel": {
+      "channel": "REGULAR"
+    },
+    "nodePools": [
+      {
+        "name": "default-pool",
+        "initialNodeCount": 2,
+        "config": {
+          "advancedMachineFeatures": {},
+          "machineType": "e2-medium",
+          "diskType": "pd-balanced",
+          "diskSizeGb": 100,
+          "spot": false,
+          "secondaryBootDisks": [],
+          "shieldedInstanceConfig": {
+            "enableSecureBoot": false,
+            "enableIntegrityMonitoring": true
+          },
+          "taints": [],
+          "tags": [],
+          "labels": {},
+          "metadata": {
+            "disable-legacy-endpoints": "true"
+          },
+          "accelerators": [],
+          "ephemeralStorageLocalSsdConfig": {
+            "localSsdCount": 0
+          },
+          "imageType": "COS_CONTAINERD"
+        },
+        "autoscaling": {
+          "enabled": false,
+          "locationPolicy": "BALANCED"
+        },
+        "upgradeSettings": {
+          "maxSurge": 1,
+          "maxUnavailable": 0,
+          "strategy": "SURGE"
+        },
+        "management": {
+          "autoUpgrade": true,
+          "autoRepair": true
+        },
+        "locations": [
+          "us-central1-a"
+        ],
+        "networkConfig": {
+          "createPodRange": true,
+          "podRange": "",
+          "podIpv4CidrBlock": "",
+          "enablePrivateNodes": false,
+          "additionalNodeNetworkConfigs": [],
+          "additionalPodNetworkConfigs": []
+        },
+        "placementPolicy": {
+          "type": "TYPE_UNSPECIFIED"
+        },
+        "queuedProvisioning": {
+          "enabled": false
+        },
+        "version": "1.33.5-gke.1162000"
+      }
+    ],
+    "defaultMaxPodsConstraint": {
+      "maxPodsPerNode": 110
+    },
+    "ipAllocationPolicy": {
+      "useIpAliases": true,
+      "clusterIpv4CidrBlock": "",
+      "stackType": "IPV4",
+      "servicesSecondaryRangeName": ""
+    },
+    "nodePoolAutoConfig": {
+      "networkTags": {
+        "tags": []
+      }
+    },
+    "enableKubernetesAlpha": false,
+    "costManagementConfig": {
+      "enabled": false
+    },
+    "securityPostureConfig": {
+      "mode": "BASIC",
+      "vulnerabilityMode": "VULNERABILITY_DISABLED"
+    },
+    "autoscaling": {
+      "autoscalingProfile": "BALANCED",
+      "enableNodeAutoprovisioning": false
+    },
+    "verticalPodAutoscaling": {
+      "enabled": false
+    },
+    "addonsConfig": {
+      "dnsCacheConfig": {
+        "enabled": false
+      },
+      "httpLoadBalancing": {
+        "disabled": false
+      },
+      "kubernetesDashboard": {
+        "disabled": true
+      },
+      "cloudRunConfig": {
+        "disabled": true
+      },
+      "configConnectorConfig": {
+        "enabled": false
+      },
+      "gcePersistentDiskCsiDriverConfig": {
+        "enabled": true
+      },
+      "gkeBackupAgentConfig": {
+        "enabled": false
+      },
+      "gcpFilestoreCsiDriverConfig": {
+        "enabled": false
+      },
+      "rayOperatorConfig": {
+        "enabled": false
+      },
+      "gcsFuseCsiDriverConfig": {
+        "enabled": false
+      }
+    },
+    "controlPlaneEndpointsConfig": {
+      "ipEndpointsConfig": {
+        "enabled": true,
+        "authorizedNetworksConfig": {
+          "enabled": false,
+          "cidrBlocks": []
+        },
+        "enablePublicEndpoint": true,
+        "globalAccess": false
+      },
+      "dnsEndpointConfig": {
+        "allowExternalTraffic": false
+      }
+    },
+    "loggingConfig": {
+      "componentConfig": {
+        "enableComponents": [
+          "SYSTEM_COMPONENTS",
+          "WORKLOADS"
+        ]
+      }
+    },
+    "monitoringConfig": {
+      "componentConfig": {
+        "enableComponents": [
+          "SYSTEM_COMPONENTS",
+          "STORAGE",
+          "POD",
+          "DEPLOYMENT",
+          "STATEFULSET",
+          "DAEMONSET",
+          "HPA",
+          "JOBSET",
+          "CADVISOR",
+          "KUBELET",
+          "DCGM"
+        ]
+      },
+      "advancedDatapathObservabilityConfig": {
+        "enableRelay": false,
+        "enableMetrics": false
+      },
+      "managedPrometheusConfig": {
+        "enabled": true,
+        "autoMonitoringConfig": {
+          "scope": "NONE"
+        }
+      }
+    },
+    "networkConfig": {
+      "datapathProvider": "LEGACY_DATAPATH",
+      "enableIntraNodeVisibility": false,
+      "enableFqdnNetworkPolicy": false,
+      "defaultEnablePrivateNodes": false,
+      "defaultSnatStatus": {
+        "disabled": false
+      },
+      "dnsConfig": {
+        "clusterDns": "KUBE_DNS"
+      },
+      "enableMultiNetworking": false,
+      "disableL4LbFirewallReconciliation": false
+    },
+    "nodePoolDefaults": {
+      "nodeConfigDefaults": {
+        "gcfsConfig": {
+          "enabled": false
+        }
+      }
+    },
+    "notificationConfig": {
+      "pubsub": {
+        "enabled": false,
+        "topic": ""
+      }
+    },
+    "authenticatorGroupsConfig": {
+      "enabled": false
+    },
+    "masterAuth": {
+      "clientCertificateConfig": {
+        "issueClientCertificate": false
+      }
+    },
+    "binaryAuthorization": {
+      "evaluationMode": "DISABLED"
+    },
+    "workloadIdentityConfig": {},
+    "databaseEncryption": {
+      "state": "DECRYPTED"
+    },
+    "secretManagerConfig": {
+      "enabled": false,
+      "rotationConfig": {
+        "enabled": false
+      }
+    },
+    "resourceLabels": {},
+    "network": "projects/n-spoke/global/networks/n-spoke-vpc",
+    "subnetwork": "projects/n-spoke/regions/us-central1/subnetworks/subnet-be",
+    "initialClusterVersion": "1.33.5-gke.1162000",
+    "networkPolicy": {},
+    "shieldedNodes": {
+      "enabled": true
+    },
+    "maintenancePolicy": {
+      "window": {
+        "maintenanceExclusions": {}
+      }
+    },
+    "name": "cluster-1"
+  }
+}
+
