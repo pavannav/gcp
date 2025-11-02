@@ -294,3 +294,163 @@ POST https://container.googleapis.com/v1beta1/projects/n-abcdef/locations/us-cen
   }
 }
 
+#################################
+### Create autopilot cluster CLI
+gcloud beta container \
+    --project \
+"n-spoke" clusters create-auto "autopilot-cluster-1" \
+    --region \
+"us-central1" \
+    --release-channel \
+"regular" \
+    --enable-ip-access \
+    --no-enable-google-cloud-access \
+    --network \
+"projects/n-spoke/global/networks/n-spoke-vpc" \
+    --subnetwork \
+"projects/n-spoke/regions/us-central1/subnetworks/subnet-be" \
+    --cluster-ipv4-cidr \
+"/17" \
+    --binauthz-evaluation-mode=DISABLED
+
+######################################
+### Create autopilot cluster API
+POST https://container.googleapis.com/v1beta1/projects/n-spoke/locations/us-central1/clusters
+{
+  "cluster": {
+    "releaseChannel": {
+      "channel": "REGULAR"
+    },
+    "ipAllocationPolicy": {
+      "useIpAliases": true,
+      "clusterIpv4CidrBlock": "/17",
+      "servicesIpv4CidrBlock": ""
+    },
+    "controlPlaneEndpointsConfig": {
+      "ipEndpointsConfig": {
+        "authorizedNetworksConfig": {
+          "enabled": false,
+          "cidrBlocks": [],
+          "gcpPublicCidrsAccessEnabled": false,
+          "privateEndpointEnforcementEnabled": false
+        },
+        "enablePublicEndpoint": true,
+        "globalAccess": false,
+        "privateEndpointSubnetwork": "",
+        "enabled": true
+      },
+      "dnsEndpointConfig": {
+        "allowExternalTraffic": false
+      }
+    },
+    "networkConfig": {
+      "datapathProvider": "ADVANCED_DATAPATH",
+      "gatewayApiConfig": {
+        "channel": "CHANNEL_STANDARD"
+      },
+      "enableIntraNodeVisibility": true,
+      "inTransitEncryptionConfig": "IN_TRANSIT_ENCRYPTION_DISABLED",
+      "enableFqdnNetworkPolicy": false,
+      "defaultEnablePrivateNodes": false,
+      "defaultSnatStatus": {
+        "disabled": false
+      },
+      "enableMultiNetworking": false,
+      "dnsConfig": {
+        "clusterDns": "PLATFORM_DEFAULT",
+        "clusterDnsScope": "CLUSTER_SCOPE"
+      },
+      "disableL4LbFirewallReconciliation": false
+    },
+    "networkPolicy": {
+      "enabled": false
+    },
+    "notificationConfig": {
+      "pubsub": {
+        "enabled": false,
+        "topic": ""
+      }
+    },
+    "binaryAuthorization": {
+      "evaluationMode": "DISABLED"
+    },
+    "secretManagerConfig": {
+      "enabled": false,
+      "rotationConfig": {
+        "enabled": false
+      }
+    },
+    "authenticatorGroupsConfig": {
+      "enabled": false
+    },
+    "databaseEncryption": {
+      "state": "DECRYPTED"
+    },
+    "resourceLabels": {},
+    "nodePoolAutoConfig": {
+      "networkTags": {
+        "tags": []
+      }
+    },
+    "enableKubernetesAlpha": false,
+    "loggingConfig": {
+      "componentConfig": {
+        "enableComponents": [
+          "SYSTEM_COMPONENTS",
+          "WORKLOADS"
+        ]
+      }
+    },
+    "monitoringConfig": {
+      "componentConfig": {
+        "enableComponents": [
+          "SYSTEM_COMPONENTS",
+          "STORAGE",
+          "POD",
+          "DEPLOYMENT",
+          "STATEFULSET",
+          "DAEMONSET",
+          "HPA",
+          "JOBSET",
+          "CADVISOR",
+          "KUBELET",
+          "DCGM"
+        ]
+      },
+      "advancedDatapathObservabilityConfig": {
+        "enableMetrics": false,
+        "enableRelay": false
+      },
+      "managedPrometheusConfig": {
+        "enabled": true,
+        "autoMonitoringConfig": {
+          "scope": "NONE"
+        }
+      }
+    },
+    "verticalPodAutoscaling": {
+      "enabled": true
+    },
+    "autoscaling": {
+      "enableNodeAutoprovisioning": true,
+      "autoprovisioningNodePoolDefaults": {}
+    },
+    "autopilot": {
+      "enabled": true
+    },
+    "securityPostureConfig": {
+      "mode": "BASIC",
+      "vulnerabilityMode": "VULNERABILITY_DISABLED"
+    },
+    "network": "projects/n-spoke/global/networks/n-spoke-vpc",
+    "subnetwork": "projects/n-spoke/regions/us-central1/subnetworks/subnet-be",
+    "initialClusterVersion": "1.33.5-gke.1162000",
+    "maintenancePolicy": {
+      "window": {
+        "maintenanceExclusions": {}
+      }
+    },
+    "name": "autopilot-cluster-1"
+  }
+}
+#################################################################
